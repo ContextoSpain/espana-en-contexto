@@ -1,17 +1,18 @@
 (function(){
 'use strict';
 var yo=document.currentScript, base=yo?yo.src.replace(/guia\.js.*$/,''):'';
-function hay(f){return !!document.querySelector('header nav a[href$="'+f+'"]');}
+function hay(k){return (' '+(document.body.getAttribute('data-hay')||'')+' ').indexOf(' '+k+' ')>=0;}
 var sitio=(document.querySelector('.sitio')||{}).textContent||'Esta web';
 var pasos=[
- {t:'Cómo usar esta web',h:'<p><b>'+sitio+'</b> reúne lo que cada partido prometió, dijo y votó, con la prueba enlazada. No recomienda el voto.</p><p>El menú va de lo más sencillo a lo más detallado. Este recorrido dura un minuto.</p>'},
- {t:'Portada y buscador',ir:'index.html',si:'partidos/promesas.html',h:'<p><b>Lo más directo.</b> En la portada hay una caja: escribe una palabra («alquiler», «sanidad», «Ucrania»…) y sale lo que cada partido prometió, lo que se dijo en el Congreso y las votaciones, cada cosa con su prueba.</p><p>Si te equivocas al escribir, te propone la palabra; si la web no trata el asunto, te lo dice.</p>'},
- {t:'Promesas',ir:'partidos/promesas.html',si:'partidos/promesas.html',h:'<p><b>Promesa a promesa.</b> Cada promesa del programa de 2023 y, a su lado, qué pasó con ella. Se elige un partido y, si se quiere, un tema.</p>'},
- {t:'Partidos',ir:'partidos/index.html',si:'partidos/index.html',h:'<p><b>El detalle, partido a partido:</b> su programa, cada promesa con su prueba y sus votos, y lo que dijo en el Congreso frente a lo que votó.</p>'},
- {t:'Temas',ir:'temas.html',si:'temas.html',h:'<p><b>Un asunto y los nueve partidos a la vez:</b> vivienda, sanidad, trenes… Qué prometió cada uno, qué dijo y qué votó.</p>'},
- {t:'Votaciones, Actualidad y Hemeroteca',ir:'votaciones.html',h:'<p><b>El archivo.</b> Cada votación de las Cortes con el voto de cada grupo y de cada formación; los titulares de la semana en medios de distinta orientación, y las noticias guardadas mes a mes.</p>'},
- {t:'Anclas, Constitución y Metodología',ir:'metodologia.html',h:'<p><b>El fondo.</b> Los datos lentos (economía, calidad democrática…), la Constitución para consultarla y cómo se hace todo esto.</p><p>Esta guía se abre de nuevo con el botón «Guía» del menú.</p>'}
-].filter(function(p){return !p.si||hay(p.si);});
+ {t:'Cómo usar esta web',h:'<p><b>'+sitio+'</b> pone la actualidad junto a lo que la rodea: quién publica cada cosa, qué se vota en las Cortes y qué dicen los datos oficiales. Cada cosa, con su fuente.</p><p>Este recorrido dura un minuto.</p>'},
+ {t:'Actualidad',ir:'actualidad.html',h:'<p><b>Los titulares de la semana.</b> De medios de distinta orientación, ordenados por asuntos. Una tira de color enseña quién publica más de cada cosa.</p><p>Cada titular lleva a su medio; aquí no se copia su texto.</p>'},
+ {t:'Votaciones',ir:'votaciones.html',h:'<p><b>Lo que se vota en las Cortes.</b> Cada votación del Congreso y del Senado, con el resultado y el voto de cada grupo y de cada formación, enlazada a la fuente oficial.</p>'},
+ {t:'Hemeroteca',ir:'hemeroteca.html',h:'<p><b>Lo que se publicó.</b> Las noticias guardadas, mes a mes, con un buscador: para comprobar qué se dijo entonces.</p>'},
+ {t:'Anclas, Constitución y Metodología',b:'Anclas',ir:'anclas.html',h:'<p><b>El fondo.</b> Los datos lentos (economía, calidad democrática, sociedad…), la Constitución para consultarla y cómo se hace todo esto.</p>'},
+ {t:'Legislatura 2023-2026',si:'leg',ir:'legislatura-2023-2026.html',h:'<p><b>El archivo.</b> Lo que cada partido prometió, dijo y votó hasta las elecciones del 29 de noviembre de 2026, con un buscador de promesas. Está cerrado: no se actualiza.</p>'},
+ {t:'Promesas, partidos y temas',sin:'leg',si:'partidos',b:'Promesas',ir:'partidos/promesas.html',h:'<p><b>La legislatura 2023-2026.</b> Lo que cada partido prometió, dijo y votó hasta las elecciones del 29 de noviembre de 2026, promesa a promesa y con su prueba.</p>'},
+ {t:'Y la guía',h:'<p>Esta guía se abre de nuevo con el botón «Guía» del menú.</p>'}
+].filter(function(p){return (!p.si||hay(p.si))&&!(p.sin&&hay(p.sin));});
 var d=document.createElement('dialog');
 if(!d.showModal)return;
 d.className='guia';d.setAttribute('aria-labelledby','guia-t');
@@ -22,7 +23,7 @@ function pinta(){var p=pasos[i];
  el('guia-n').textContent=i?('Paso '+i+' de '+(pasos.length-1)):'Guía rápida';
  el('guia-t').textContent=p.t;el('guia-c').innerHTML=p.h;
  el('guia-ant').hidden=!i;
- var ir=el('guia-ir');ir.hidden=!p.ir;if(p.ir){ir.href=base+p.ir;ir.textContent='Ir a '+p.t.split(',')[0].split(' y ')[0];}
+ var ir=el('guia-ir');ir.hidden=!p.ir;if(p.ir){ir.href=base+p.ir;ir.textContent='Ir a '+(p.b||p.t);}
  el('guia-sig').textContent=i<pasos.length-1?'Siguiente':'Entendido';
  el('guia-p').innerHTML=pasos.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join('');}
 function visto(){try{localStorage.setItem('guia-vista','1');}catch(e){}}

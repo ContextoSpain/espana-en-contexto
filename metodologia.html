@@ -18,12 +18,12 @@
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body data-hay="leg partidos temas">
 <header>
   <div class="cab">
     <div class="marca"><span class="sitio">España en contexto</span>
     <span class="sub">Actualidad contrastada: el dato, el encuadre y el trasfondo</span></div>
-    <nav><a href="index.html">Inicio</a><a href="partidos/promesas.html">Promesas</a><a href="partidos/index.html">Partidos</a><a href="temas.html">Temas</a><a href="votaciones.html">Votaciones</a><a href="actualidad.html">Actualidad</a><a href="hemeroteca.html">Hemeroteca</a><a href="anclas.html">Anclas</a><a href="constitucion.html">Constitución</a><a href="metodologia.html" class="on">Metodología</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
+    <nav><a href="index.html">Inicio</a><a href="actualidad.html">Actualidad</a><a href="votaciones.html">Votaciones</a><a href="hemeroteca.html">Hemeroteca</a><a href="anclas.html">Anclas</a><a href="constitucion.html">Constitución</a><a href="metodologia.html" class="on">Metodología</a><a href="legislatura-2023-2026.html">Legislatura 2023-2026</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
   </div>
 </header>
 <main>
@@ -37,7 +37,7 @@ y qué dice la norma. Todo lo que hace está descrito en esta página.</p>
 <details class="dim" data-sec="met-la-idea-zoom-in-y-zoom-out"><summary><h2>La idea: zoom-in y zoom-out</h2></summary>
 <p>Una noticia es un <em>zoom-in</em>: rápida, rica en matiz, emocional y sesgada. Los
 indicadores estructurales son el <em>zoom-out</em>: lentos, comparables y con
-metodología pública. El valor está en cruzarlos. Por eso cada dimensión de la portada
+metodología pública. El valor está en cruzarlos. Por eso cada dimensión de <a href="actualidad.html">Actualidad</a>
 abre con sus <a href="anclas.html">anclas</a> y sigue con la señal del día contada por
 todo el espectro.</p></details>
 
@@ -176,7 +176,7 @@ original y lo estructural no depende de una sola pieza.</p></details>
 <li>La captura de prensa es <em>hacia delante</em>: el archivo crece desde que el
 sistema está en marcha; el pasado lo cubren las anclas y el trasfondo GDELT.</li>
 <li>«Publicado» y «capturado» no son lo mismo: cada pieza muestra su fecha de
-publicación; la ventana de la portada se corta por fecha de captura.</li>
+publicación; la ventana de la portada y de Actualidad se corta por fecha de captura.</li>
 <li>El filtro temático del trasfondo histórico es aproximado (busca en la URL del
 artículo); lo robusto es la cobertura sobre España por ubicación.</li>
 <li>En geopolítica los cambios se <em>describen</em> (sube/baja; gana/pierde
@@ -207,12 +207,16 @@ ni publicidad.</p></details>
       guarda(v);
     });
   });
+  // Quien llega por un enlace a una sección (desde la portada: actualidad.html#hoy-…) la encuentra abierta.
+  function llega(){var id=decodeURIComponent(location.hash.slice(1)),d=id&&document.getElementById(id);
+    if(d&&d.tagName==='DETAILS'&&!d.open){d.open=true;d.scrollIntoView();}}
+  window.addEventListener('hashchange',llega); llega();
 })();
 </script>
 
 </main>
 <footer>
-  <p>Generado el 2026-12-22 06:33 · Proyecto personal e independiente: sin afiliación, sin publicidad,
+  <p>Generado el 2026-12-23 06:37 · Proyecto personal e independiente: sin afiliación, sin publicidad,
   con <a href="metodologia.html">metodología pública</a>.</p>
   <p class="nota">Los titulares enlazan a su medio; los textos pertenecen a sus autores.
   Las etiquetas, el contraste y las anclas son análisis propio.</p>

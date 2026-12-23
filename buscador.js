@@ -22,6 +22,8 @@ function carga(){
   // Equivalencias: la palabra de la calle («okupas») y los términos con que la escriben los programas.
   j.eq=(j.equiv||[]).map(function(e){return {k:e[0].map(function(c){return pals(c).join(' ');})
    .sort(function(a,b){return b.length-a.length;}),t:e[1]};});
+  // «En lugar de»: la palabra tal cual se escribe y lo que se busca en vez de ella (ver _EN_LUGAR_DE).
+  j.vez={};(j.en_lugar||[]).forEach(function(e){e[0].forEach(function(c){j.vez[norm(c)]=e[1];});});
   // Vocabulario para las erratas: cada palabra que la web conoce, con la forma en que se escribe.
   j.voc={};function apunta(s){(s||'').toLowerCase().split(/[^0-9a-zÀ-ɏ]+/).forEach(function(w){var n=norm(w);
    if(n.length<4||/\d/.test(n))return;if(j.voc[n])j.voc[n].n++;else j.voc[n]={o:w,n:1};});}
@@ -39,25 +41,29 @@ function carga(){
  }).catch(function(){pidiendo=false;info.textContent='El buscador no está disponible ahora mismo.';});}
 function casa(w,p){return w.indexOf(p)===0;}
 // Una palabra corta casa solo con la palabra entera (o su plural): «trans» no es «transporte» ni «casa», «casación».
-function casaT(e,p,pref){if(!pref&&p.length<6)return e.indexOf(' '+p+' ')>=0||e.indexOf(' '+p+'s ')>=0||e.indexOf(' '+p+'es ')>=0;
+// «ERE» no casa con «eres», que en las citas es el verbo.
+function casaT(e,p,pref){if(!pref&&p.length<6)return e.indexOf(' '+p+' ')>=0||(p!=='ere'&&e.indexOf(' '+p+'s ')>=0)||e.indexOf(' '+p+'es ')>=0;
  return e.indexOf(' '+p)>=0;}
-function resuelve(pal,pref){
- var qn=' '+pal.join(' ')+' ',vars=[{w:pal,t:''}],usados=[];
- datos.eq.forEach(function(e){e.k.some(function(k){var i=k?qn.indexOf(' '+k+' '):-1;if(i<0)return false;
+// Palabras de entrada de un tema: por su principio; las de hasta tres letras («AVE», «FP»), solo enteras.
+function entra(w,p){return p.length>3?casa(w,p):w===p;}
+function resuelve(pal,pref,q){
+ var qn=' '+pal.join(' ')+' ',vars=[{w:pal,t:''}],usados=[],vez=datos.vez[norm(q)];
+ if(vez){vars=vez.map(function(t){return {w:[],t:' '+norm(t)};});usados=vez.filter(function(t){return norm(t)!==norm(q);});}
+ else datos.eq.forEach(function(e){e.k.some(function(k){var i=k?qn.indexOf(' '+k+' '):-1;if(i<0)return false;
   var resto=(qn.slice(0,i)+' '+qn.slice(i+k.length+1)).split(' ').filter(Boolean);
   e.t.forEach(function(t){vars.push({w:resto,t:' '+norm(t)});if(usados.indexOf(t)<0)usados.push(t);});return true;});});
  // El nombre del tema también cuenta. Si lo escrito es el nombre entero de un tema («sanidad»), salen todas
  // sus promesas; si es una parte («pensiones») o una palabra de entrada («casa»), se ofrece el tema entero.
- var enT={},parc=[],largas=pal.every(function(p){return p.length>3;});
- if(largas)Object.keys(datos.tp).forEach(function(t){var w=datos.tp[t],x=w.concat(datos.te[t]);
-  if(!w.length||!datos.tn[t]||!pal.every(function(p){return x.some(function(y){return casa(y,p);});}))return;
-  if(w.every(function(y){return pal.some(function(p){return casa(y,p);});}))enT[t]=1;else parc.push(t);});
+ var enT={},parc=[];
+ Object.keys(datos.tp).forEach(function(t){var w=datos.tp[t],x=w.concat(datos.te[t]);
+  if(!w.length||!datos.tn[t]||!pal.every(function(p){return x.some(function(y){return entra(y,p);});}))return;
+  if(w.every(function(y){return pal.some(function(p){return entra(y,p);});}))enT[t]=1;else parc.push(t);});
  function sale(e){return vars.some(function(v){return v.w.every(function(p){return casaT(e,p,pref);})&&(!v.t||e.indexOf(v.t)>=0);});}
  var hall=datos.filas.filter(function(f){return enT[f[1]]===1||sale(f.e);});
  var mas=(datos.mas||[]).filter(function(m){return sale(m.e);}),vots=(datos.vots||[]).filter(function(x){return sale(x.e);});
  // Temas que no son de promesas (amnistía, trenes…): no hay filas que enseñar, pero sí una página entera.
- var otros=largas?(datos.otros||[]).filter(function(o){return o.w.length&&pal.every(function(p){return o.w.some(function(x){return casa(x,p);});});}):[];
- return {hall:hall,enT:enT,parc:parc,otros:otros,mas:mas,vots:vots,usados:hall.length||mas.length||vots.length?usados:[],
+ var otros=(datos.otros||[]).filter(function(o){return o.w.length&&pal.every(function(p){return o.w.some(function(x){return entra(x,p);});});});
+ return {vez:!!vez,hall:hall,enT:enT,parc:parc,otros:otros,mas:mas,vots:vots,usados:hall.length||mas.length||vots.length?usados:[],
   algo:hall.length||parc.length||otros.length||mas.length||vots.length};}
 function dist(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;var p=[],c,pp=[],i,j,co;
  for(j=0;j<=b.length;j++)p[j]=j;
@@ -76,17 +82,19 @@ function corrige(q){var cambio=false,voc=Object.keys(datos.voc);
   voc.forEach(function(v){var d=dist(w,v,max);if(d>max)return;
    if(d<md||(d===md&&datos.voc[v].n>datos.voc[mejor].n)){md=d;mejor=v;}});
   if(!mejor)return w;cambio=true;return datos.voc[mejor].o;}).join(' ');
- return cambio&&resuelve(pals(nueva),false).algo?nueva:null;}
+ return cambio&&resuelve(pals(nueva),false,nueva).algo?nueva:null;}
 function busca(){
  var q=inp.value.trim(),pal=pals(q);
  res.textContent='';
  try{history.replaceState(null,'',location.pathname+(q?'?q='+encodeURIComponent(q):'')+location.hash);}catch(e){}
- if(pal.join('').length<3){info.textContent=q?'Escribe al menos tres letras.':'';return;}
+ // Con dos letras solo se buscan las siglas que la web conoce («FP», «IA»).
+ if(pal.join('').length<3&&!(datos&&datos.eq.some(function(e){return e.k.indexOf(pal.join(' '))>=0;}))){
+  info.textContent=q?'Escribe al menos tres letras.':'';if(q)carga();return;}
  if(!datos){info.textContent='Buscando…';carga();return;}
- var r=resuelve(pal,false);
+ var r=resuelve(pal,false,q);
  // Sin nada con la palabra entera, se prueba por su principio («alquil» encuentra «alquiler»): así se va viendo al escribir.
- if(!r.algo){var r2=resuelve(pal,true);if(r2.algo)r=r2;}
- var hall=r.hall,enT=r.enT,parc=r.parc,otros=r.otros,hayTemas=!!document.querySelector('header nav a[href$="temas.html"]');
+ if(!r.algo){var r2=resuelve(pal,true,q);if(r2.algo)r=r2;}
+ var hall=r.hall,enT=r.enT,parc=r.parc,otros=r.otros,hayTemas=(' '+(document.body.getAttribute('data-hay')||'')+' ').indexOf(' temas ')>=0;
  function nombres(l){return l.map(function(t){return '«'+datos.temas[t]+'»';}).join(' y ');}
  function boton(texto,valor){var b=el('button','busca-ej',texto);b.type='button';
   b.onclick=function(){inp.value=valor;busca();};return b;}
@@ -111,7 +119,7 @@ function busca(){
    corta(m26,25,'citas').forEach(function(m){fila(base+m[5],((datos.partidos[m[1]]||[m[1]])[0])+' · '+nomTema(m[2]),'«'+m[3]+'»',m[4]);});}
   if(mds.length){seccion('busca-ds','Lo que dijeron en el Congreso','Citas literales del Diario de Sesiones recogidas en los temas.');
    corta(mds,25,'citas').forEach(function(m){fila(base+m[5],((datos.partidos[m[1]]||[m[1]])[0])+' · '+nomTema(m[2]),'«'+m[3]+'»',m[4]);});}
-  if(vs.length){seccion('busca-vot','Votaciones de esta legislatura','Cada una lleva a su página, con el voto de cada grupo y de cada formación.');
+  if(vs.length){seccion('busca-vot','Votaciones de la legislatura 2023-2026','Cada una lleva a su página, con el voto de cada grupo y de cada formación.');
    vs.slice(0,10).forEach(function(x){var t=(x.b||'').replace(x.t||'','').replace(/^\s*(Congreso|Senado)\s*/,'').trim()||x.t||'';
     fila(base+'votaciones/'+x.file,x.c+' · '+fecha(x.f),t.length>260?t.slice(0,260).replace(/\s+\S*$/,'')+'…':t,x.k>1?x.k+' votaciones sobre este asunto ese día':'');});
    if(vs.length>10){var pv=el('p','nota','Se enseñan las 10 más recientes de '+vs.length+'. ');var av=el('a','','Buscar en todas las votaciones →');
@@ -131,7 +139,7 @@ function busca(){
     if(i)pt.appendChild(document.createTextNode(' · '));var a=el('a','',o[1]);a.href=base+'temas/'+o[0]+'.html';pt.appendChild(a);});
    res.appendChild(pt);}
   return;}
- var tambien=r.usados.length?' (se ha buscado también '+r.usados.map(function(t){return '«'+t+'»';}).join(', ')+')':'',mas_abajo=resumen();
+ var tambien=r.usados.length?(r.vez?' (se ha buscado como ':' (se ha buscado también ')+r.usados.map(function(t){return '«'+t+'»';}).join(', ')+')':'',mas_abajo=resumen();
  if(!hall.length){
   if(otros.length||parc.length){info.textContent='Ninguna promesa de 2023 lleva «'+q+'», pero esta web sí trata el asunto'+(mas_abajo?', y hay '+mas_abajo+tambien+':':':');enlaza('');ofrece();}
   else info.textContent='Ninguna promesa de 2023 lleva «'+q+'», pero hay '+mas_abajo+tambien+':';

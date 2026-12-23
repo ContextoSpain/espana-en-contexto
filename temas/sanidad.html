@@ -18,16 +18,16 @@
 <link rel="apple-touch-icon" href="../icono.png">
 <link rel="stylesheet" href="../estilo.css">
 </head>
-<body>
+<body data-hay="leg partidos temas">
 <header>
   <div class="cab">
     <div class="marca"><span class="sitio">España en contexto</span>
     <span class="sub">Actualidad contrastada: el dato, el encuadre y el trasfondo</span></div>
-    <nav><a href="../index.html">Inicio</a><a href="../partidos/promesas.html">Promesas</a><a href="../partidos/index.html">Partidos</a><a href="../temas.html" class="on">Temas</a><a href="../votaciones.html">Votaciones</a><a href="../actualidad.html">Actualidad</a><a href="../hemeroteca.html">Hemeroteca</a><a href="../anclas.html">Anclas</a><a href="../constitucion.html">Constitución</a><a href="../metodologia.html">Metodología</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
+    <nav><a href="../index.html">Inicio</a><a href="../actualidad.html">Actualidad</a><a href="../votaciones.html">Votaciones</a><a href="../hemeroteca.html">Hemeroteca</a><a href="../anclas.html">Anclas</a><a href="../constitucion.html">Constitución</a><a href="../metodologia.html">Metodología</a><a href="../legislatura-2023-2026.html" class="on">Legislatura 2023-2026</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
   </div>
 </header>
 <main>
-<p class="miga"><a href="../temas.html">Temas</a> ›</p>
+<p class="miga"><a href="../legislatura-2023-2026.html" target="_self">Legislatura 2023-2026</a> › <a href="../temas.html">Temas</a> ›</p>
 <h1>Sanidad</h1>
 <p class="entrada">Cada compromiso de los programas de 2023, <strong>qué pasó</strong> con él en la legislatura y cómo se votó en el Congreso, con la prueba al lado. Sin notas ni recuentos. Cómo se hace: <a href="../metodologia.html">metodología</a>.</p>
 <div class="esencial"><p class="esencial-t">Lo esencial</p><ul><li><strong>Se creó</strong> la Agencia Estatal de Salud Pública (Ley 7/2025, de julio de 2025).</li><li><strong>Bajó el copago</strong> de los medicamentos para las rentas bajas y medias, con un decreto ley convalidado en mayo de 2026; no se eliminó.</li><li><strong>Caducó</strong> la ley de universalidad del Sistema Nacional de Salud: llegó al Congreso en mayo de 2024 y en más de dos años no tuvo ni ponencia ni votación.</li></ul><p class="nota">Para situarse antes de leer. Cada dato está más abajo, con su fuente; aquí no se resume la posición de ningún partido.</p></div>
@@ -110,12 +110,16 @@ Se vota en los términos de la enmienda transaccional presentada por el Grupo Pa
       guarda(v);
     });
   });
+  // Quien llega por un enlace a una sección (desde la portada: actualidad.html#hoy-…) la encuentra abierta.
+  function llega(){var id=decodeURIComponent(location.hash.slice(1)),d=id&&document.getElementById(id);
+    if(d&&d.tagName==='DETAILS'&&!d.open){d.open=true;d.scrollIntoView();}}
+  window.addEventListener('hashchange',llega); llega();
 })();
 </script>
 
 </main>
 <footer>
-  <p>Generado el 2026-12-22 06:33 · Proyecto personal e independiente: sin afiliación, sin publicidad,
+  <p>Generado el 2026-12-23 06:37 · Proyecto personal e independiente: sin afiliación, sin publicidad,
   con <a href="../metodologia.html">metodología pública</a>.</p>
   <p class="nota">Los titulares enlazan a su medio; los textos pertenecen a sus autores.
   Las etiquetas, el contraste y las anclas son análisis propio.</p>

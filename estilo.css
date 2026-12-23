@@ -428,6 +428,13 @@ a.acceso span:last-child{font-size:.92rem;color:var(--tinta-2)}
 .semana-tema>.nota{margin:0 0 .4em}
 .semana-tema ul{margin:.2em 0 .5em;padding-left:1.1em;font-size:.9rem}
 .semana-tema li{margin:.25em 0}
+.semana-archivo{font-size:.82rem;color:var(--suave)}
+.cortes-nota{margin:0 0 .6em}
+.archivo-franja{border-top:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2);padding:.7em 0 .8em;margin:1.8em 0 1.2em}
+.af-rotulo{margin:0 0 .35em;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--tinta-2)}
+.af-rotulo .suave{text-transform:none;letter-spacing:0;font-weight:400}
+.af-enlaces{margin:0;display:flex;flex-wrap:wrap;gap:.2em 1.3em;font-size:.95rem}
+.ff-titulo{margin-top:1.6em;padding-top:.9em;border-top:1px solid var(--linea-2);font-size:1.5rem}
 .mas-web{padding-left:1.2em}
 .mas-web li{margin:.25em 0}
 table.datos{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--panel)}
@@ -521,6 +528,8 @@ padding:0 .3em;border:0;background:transparent;color:var(--suave)}
 .copia-enlace svg{width:1.15em;height:1.15em}
 .desliza{margin:.2em 0;font-size:.85rem;color:var(--suave);text-align:right}
 @media (max-width:640px){
+.af-enlaces a,a.semana-archivo{display:inline-flex;align-items:center;min-height:44px}
+a.semana-archivo{font-size:.94rem}
 .comp .caso-datos,.prog-tarjeta,.pf-paso,.busca-paso,.semana-tema ul,a.acceso span:last-child,.pf-ahora,.ficha-nota{font-size:1rem}
 .pf-prueba{font-size:.95rem}
 .comp-texto{font-size:1.12rem}

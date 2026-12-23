@@ -18,12 +18,12 @@
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body data-hay="leg partidos temas">
 <header>
   <div class="cab">
     <div class="marca"><span class="sitio">España en contexto</span>
     <span class="sub">Actualidad contrastada: el dato, el encuadre y el trasfondo</span></div>
-    <nav><a href="index.html">Inicio</a><a href="partidos/promesas.html">Promesas</a><a href="partidos/index.html">Partidos</a><a href="temas.html">Temas</a><a href="votaciones.html">Votaciones</a><a href="actualidad.html">Actualidad</a><a href="hemeroteca.html">Hemeroteca</a><a href="anclas.html">Anclas</a><a href="constitucion.html" class="on">Constitución</a><a href="metodologia.html">Metodología</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
+    <nav><a href="index.html">Inicio</a><a href="actualidad.html">Actualidad</a><a href="votaciones.html">Votaciones</a><a href="hemeroteca.html">Hemeroteca</a><a href="anclas.html">Anclas</a><a href="constitucion.html" class="on">Constitución</a><a href="metodologia.html">Metodología</a><a href="legislatura-2023-2026.html">Legislatura 2023-2026</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
   </div>
 </header>
 <main>
@@ -171,12 +171,16 @@
       guarda(v);
     });
   });
+  // Quien llega por un enlace a una sección (desde la portada: actualidad.html#hoy-…) la encuentra abierta.
+  function llega(){var id=decodeURIComponent(location.hash.slice(1)),d=id&&document.getElementById(id);
+    if(d&&d.tagName==='DETAILS'&&!d.open){d.open=true;d.scrollIntoView();}}
+  window.addEventListener('hashchange',llega); llega();
 })();
 </script>
 
 </main>
 <footer>
-  <p>Generado el 2026-12-22 06:33 · Proyecto personal e independiente: sin afiliación, sin publicidad,
+  <p>Generado el 2026-12-23 06:37 · Proyecto personal e independiente: sin afiliación, sin publicidad,
   con <a href="metodologia.html">metodología pública</a>.</p>
   <p class="nota">Los titulares enlazan a su medio; los textos pertenecen a sus autores.
   Las etiquetas, el contraste y las anclas son análisis propio.</p>
