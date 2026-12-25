@@ -1,5 +1,7 @@
 (function(){
 'use strict';
+var activa=document.querySelector('header nav a.on');
+if(activa)activa.setAttribute('aria-current','page');
 var yo=document.currentScript, base=yo?yo.src.replace(/guia\.js.*$/,''):'';
 function hay(k){return (' '+(document.body.getAttribute('data-hay')||'')+' ').indexOf(' '+k+' ')>=0;}
 var sitio=(document.querySelector('.sitio')||{}).textContent||'Esta web';
