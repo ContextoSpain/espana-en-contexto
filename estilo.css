@@ -134,6 +134,50 @@ figure.serie-f figcaption{font-size:.82rem;color:var(--tinta-2);margin-bottom:2p
 .mes-lista{list-style:none;padding-left:0}
 .mes-lista li{padding:.4em 0;border-bottom:1px dashed var(--linea)}
 .mes-lista a{font-weight:600;text-decoration:none}
+.hem-nav{display:flex;justify-content:space-between;gap:.5em 1em;flex-wrap:wrap;margin:.6em 0;font-size:.95rem}
+.hem-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.mas-res{margin:.8em 0;padding:.55em 1em;min-height:44px;font:inherit;font-size:.95rem;cursor:pointer;
+border:1px solid var(--linea);border-radius:8px;background:var(--panel);color:var(--tinta)}
+.busca-hem{padding:16px 18px}
+.busca-hem .nota,.tit-filtros .nota{max-width:none}
+.busca-hem .bh-rot{display:block;margin:0 0 .4em;font-size:.95rem;color:var(--tinta-2)}
+.busca-hem input[type=search],.tit-filtros input[type=search]{display:block;width:100%;max-width:none;box-sizing:border-box}
+.busca-hem .bh-ayuda{margin:.5em 0 0}
+.bh-opcion{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .5em;margin:.5em 0 0;font-size:.95rem;color:var(--tinta-2)}
+.busca-hem .bh-opcion label{display:inline-flex;align-items:center;gap:.55em;min-height:44px;margin:0;font-size:inherit;
+color:inherit;cursor:pointer}
+.busca-hem .bh-opcion input[type=checkbox]{flex:none;width:1.15em;height:1.15em;min-height:0;max-width:none;margin:0;padding:0;
+accent-color:var(--marca)}
+.busca-hem .bh-opcion select{margin:0}
+.bh-opcion #tit-peso{flex-basis:100%;margin:0}
+.bh-opcion #tit-peso:empty{display:none}
+.bh-res,.tit-filtros .bh-linea{margin:.8em 0 0;padding-top:.7em;border-top:1px solid var(--linea)}
+.bh-res:not(:has(span:not(:empty))){display:none}
+.hem-todos{margin:.2em 0 .8em}
+.hem-todos a{font-weight:600}
+.tit-filtros{padding:16px 18px}
+.tit-filtros select{max-width:100%;min-height:40px;margin:0 .5em .5em 0}
+.tit-filtros .tema-filtro{position:static;margin:0 0 .5em;padding:0;background:none;border:0}
+#tit-zona details.dim{margin-top:1em}
+.ficha-contrasta{background:var(--panel);border:1px solid var(--linea);border-radius:var(--r2);padding:14px 16px;margin:12px 0}
+.ficha-contrasta h3{margin:.2em 0}
+.fc-veredicto{margin:0;font-weight:700;font-size:1.05rem;color:var(--marca)}
+.fc-veredicto .chip{font-weight:400;margin-left:.4em}
+.fc-grande{font-size:1.9rem;line-height:1.2;margin:.3em 0 .1em}
+.fc-titulo{font-size:1.35rem;margin:.1em 0 .4em}
+.fc-cita{margin:1em 0;padding:.2em 0 .2em 1em;border-left:4px solid var(--linea-2)}
+.fc-cita p{font-size:1.08rem;margin:.2em 0}
+.fc-cita footer{font-size:.87rem;color:var(--suave)}
+.fc-apoyos li{margin:.35em 0}
+.fc-frase{background:var(--panel);border:1px solid var(--linea);border-radius:var(--r2);padding:12px 14px;max-width:68ch}
+.cambio .meta{margin-bottom:.35em}
+.cambio .chip{margin-left:.5em}
+.cam-antes,.cam-despues{margin:.2em 0;line-height:1.4}
+.cam-antes,.cam-despues,.cam-despues a{color:var(--tinta);font-weight:400}
+.cam-despues a{text-decoration:underline;text-decoration-color:var(--linea-2);text-underline-offset:.15em}
+.cam-despues a:hover{color:var(--acento)}
+.cam-rot{display:inline-block;min-width:8.2em;font-size:.8125rem;color:var(--suave);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.cam-rot{display:block;min-width:0}}
 /* buscadores y Constitución */
 .buscador input{width:100%;max-width:520px;padding:.5em .8em;font-size:1rem;border:1px solid var(--linea);
 border-radius:8px;background:var(--panel)}

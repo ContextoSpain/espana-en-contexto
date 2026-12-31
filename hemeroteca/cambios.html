@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titulares que cambiaron · España en contexto</title>
+<meta name="description" content="Los titulares que un medio cambió entre dos lecturas: el de antes y el de después, con la hora de cada uno y el enlace al original. Sin valorar.">
+<meta property="og:site_name" content="España en contexto">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Titulares que cambiaron">
+<meta property="og:description" content="Los titulares que un medio cambió entre dos lecturas: el de antes y el de después, con la hora de cada uno y el enlace al original. Sin valorar.">
+<meta property="og:image" content="https://contextospain.github.io/espana-en-contexto/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="apple-touch-icon" href="../icono.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-hay="leg partidos temas">
+<header>
+  <div class="cab">
+    <div class="marca"><span class="sitio">España en contexto</span>
+    <span class="sub">Actualidad contrastada: el dato, el encuadre y el trasfondo</span></div>
+    <nav><a href="../index.html">Inicio</a><a href="../actualidad.html">Actualidad</a><a href="../votaciones.html">Votaciones</a><a href="../hemeroteca.html" class="on">Hemeroteca</a><a href="../anclas.html">Anclas</a><a href="../constitucion.html">Constitución</a><a href="../metodologia.html">Metodología</a><a href="../legislatura-2023-2026.html">Legislatura 2023-2026</a><button type="button" class="guia-btn" id="abre-guia" hidden>Guía</button></nav>
+  </div>
+</header>
+<main>
+<h1 id="cam-h1">Titulares que cambiaron</h1>
+<p class="entrada" id="cam-entrada">Los titulares que algún medio cambió entre dos lecturas: el de antes y el de después.</p>
+<noscript><p class="aviso">Esta página necesita JavaScript para cargar los cambios del día. Sin él, la <a href="../hemeroteca.html">hemeroteca por meses y por días</a> funciona igual.</p></noscript>
+<nav class="hem-nav" id="cam-nav" aria-label="Moverse por los días"></nav>
+<p class="nota">Solo se ven los cambios entre dos lecturas (cuatro al día), y el día es el de la lectura que lo vio: uno visto a primera hora pudo hacerse la noche anterior. Se enseña el antes y el después, sin valorar por qué cambió. <a href="../metodologia.html#met-cambios">Cómo se mide y qué se aparta, en la metodología</a>.</p>
+<p class="aviso" id="cam-aviso-dia" hidden></p>
+<div class="buscador tit-filtros" id="cam-filtros" hidden><div class="tema-filtro" id="c-clases" role="group" aria-label="Filtrar por cuánto cambió"></div><div class="tema-filtro" id="c-lineas" role="group" aria-label="Filtrar por línea del medio"></div><select id="c-tipo" aria-label="Tipo de medio"></select> <select id="c-ambito" aria-label="Ámbito"></select> <select id="c-medio" aria-label="Medio"></select> <input id="c-texto" type="search" placeholder="Palabras del titular…" aria-label="Buscar en los titulares que cambiaron este día" autocomplete="off"><p id="cam-estado" class="nota bh-linea" role="status"></p><p id="cam-fuera" class="nota" hidden></p></div>
+<div id="cam-zona"></div>
+
+<script>
+(function(){
+  'use strict';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  var zona=document.getElementById('cam-zona'), estado=document.getElementById('cam-estado');
+  if(!zona || !window.fetch || !window.Promise) return;
+  document.getElementById('cam-filtros').hidden=false;
+  var MESES=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var SEMANA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function fechaLarga(d){var f=new Date(d+'T12:00:00'); return SEMANA[f.getDay()]+' '+(+d.slice(8))+' de '+MESES[+d.slice(5,7)]+' de '+d.slice(0,4);}
+  function corta(d){return (+d.slice(8))+' '+MESES[+d.slice(5,7)].slice(0,3);}
+  function pide(url){return fetch(url).then(function(r){if(!r.ok) throw new Error(r.status); return r.json();});}
+  var HUECO=['2026-12-23','2026-12-25'], NOMBRE_FUERA={'trivial':'solo mayúsculas, tildes o puntuación','directo':'coberturas en directo',
+      'enlace reutilizado':'enlaces reutilizados','comercial':'contenido comercial','servicio':'tiempo, sorteos y similares','repetido':'estar repetidos'};
+  var dias=[], medios={}, grupos=[], clases=[], filas=[];
+  var fClases={}, fLineas={}, fTipo=document.getElementById('c-tipo'), fAmbito=document.getElementById('c-ambito'),
+      fMedio=document.getElementById('c-medio'), fTexto=document.getElementById('c-texto'), espera=null;
+  function opciones(sel, valores, todos){
+    sel.textContent=''; var o=el('option',null,todos); o.value=''; sel.appendChild(o);
+    valores.forEach(function(v){var p=el('option',null,v); p.value=v; sel.appendChild(p);});
+  }
+  function chips(caja, nombres, presentes, marca){
+    caja.textContent='';
+    nombres.forEach(function(g,i){ if(!presentes[i]) return;
+      var b=el('button','chip',g); b.type='button'; b.setAttribute('aria-pressed','false');
+      b.onclick=function(){marca[i]=!marca[i]; b.setAttribute('aria-pressed',marca[i]?'true':'false'); pinta();};
+      caja.appendChild(b); });
+  }
+  function alguno(m){return Object.keys(m).some(function(k){return m[k];});}
+  function pinta(){
+    var palabras=norm(fTexto.value).split(/\s+/).filter(Boolean), hayC=alguno(fClases), hayL=alguno(fLineas), n=0;
+    zona.textContent='';
+    filas.forEach(function(p){
+      if(hayC && !fClases[p.c]) return;
+      if(hayL && !fLineas[p.g]) return;
+      if(fTipo.value && p.tipo!==fTipo.value) return;
+      if(fAmbito.value && p.ambito!==fAmbito.value) return;
+      if(fMedio.value && p.f!==fMedio.value) return;
+      for(var w=0;w<palabras.length;w++){ if(p.b.indexOf(palabras[w])===-1) return; }
+      n++;
+      var a=el('article','pieza cambio');
+      var m=el('p','meta'); m.appendChild(el('strong',null,p.f)); m.appendChild(document.createTextNode(' · '));
+      m.appendChild(el('span','orient',grupos[p.g]||''));
+      var ta=[p.tipo, p.ambito!=='estatal'&&p.ambito!=='exterior'?p.ambito:''].filter(function(x){return x && norm(x)!==norm(grupos[p.g]||'');}).join(', ');
+      if(ta) m.appendChild(document.createTextNode(' · '+ta));
+      m.appendChild(el('span','chip',clases[p.c]||''));
+      a.appendChild(m);
+      var x=el('p','cam-antes'); x.appendChild(el('span','cam-rot','Antes'+(p.ha?' · '+p.ha:''))); x.appendChild(document.createTextNode(' '+p.a)); a.appendChild(x);
+      var y=el('p','cam-despues'); y.appendChild(el('span','cam-rot','Después'+(p.hd?' · '+p.hd:''))); y.appendChild(document.createTextNode(' '));
+      var e=el('a',null,p.d); if(/^https?:/i.test(p.u)){e.href=p.u; e.target='_blank'; e.rel='noopener';} y.appendChild(e); a.appendChild(y);
+      zona.appendChild(a);
+    });
+    estado.textContent = n ? (n+(n===1?' titular que cambió':' titulares que cambiaron')+(n<filas.length?' (de '+filas.length+' ese día)':'')+'.')
+                           : (filas.length?'Ningún cambio con esos filtros.':'Ese día no consta ningún cambio de titular que enseñar.');
+  }
+  function carga(d){
+    var k=-1; for(var i=0;i<dias.length;i++){ if(dias[i][0]===d){k=i;break;} }
+    if(k<0){ estado.textContent='No hay cambios de titular guardados de ese día. Elige otro en la hemeroteca.'; return; }
+    var e=dias[k];
+    document.getElementById('cam-h1').textContent='Titulares que cambiaron · '+corta(d)+' '+d.slice(0,4);
+    document.title='Titulares que cambiaron · '+corta(d)+' '+d.slice(0,4)+' · '+document.title.split(' · ').pop();
+    document.getElementById('cam-entrada').textContent='Los titulares que algún medio cambió entre dos lecturas el '+fechaLarga(d)+': el de antes y el de después, por orden de hora.';
+    var nav=document.getElementById('cam-nav'); nav.textContent='';
+    function hueco(x,texto,dest){var s=el('span'); if(x){var a=el('a',null,texto); a.href=dest; s.appendChild(a);} nav.appendChild(s);}
+    var ant=dias[k+1], sig=dias[k-1];
+    hueco(ant, ant?'← '+corta(ant[0]):'', ant?'?d='+ant[0]:'');
+    hueco(true,'Hemeroteca','../hemeroteca.html');
+    hueco(sig, sig?corta(sig[0])+' →':'', sig?'?d='+sig[0]:'');
+    var av=document.getElementById('cam-aviso-dia');
+    av.textContent=(d>=HUECO[0] && d<=HUECO[1])?'Del 23 al 25 de diciembre de 2026 el sistema estuvo parado: de estos días faltan lecturas, y con ellas cambios.':'';
+    av.hidden=!av.textContent;
+    estado.textContent='Cargando…';
+    pide('cambios/'+d+'.json?h='+encodeURIComponent(e[2]||'')).then(function(j){
+      var ms=j.medios||[]; clases=j.clases||[];
+      filas=(j.filas||[]).map(function(f){
+        var nombre=ms[f[3]]||'', dm=medios[nombre]||[grupos.indexOf('Sin clasificar'),'',''];
+        return {a:f[0],d:f[1],u:f[2],f:nombre,ha:f[4],hd:f[5],c:f[6],g:dm[0],tipo:dm[1],ambito:dm[2],b:norm(f[0]+' '+f[1]+' '+nombre)};
+      });
+      var tipos={}, ambitos={}, noms={}, hayG={}, hayC={};
+      filas.forEach(function(p){ if(p.tipo)tipos[p.tipo]=1; if(p.ambito)ambitos[p.ambito]=1; noms[p.f]=1; hayG[p.g]=1; hayC[p.c]=1; });
+      opciones(fTipo,Object.keys(tipos).sort(),'Todos los tipos');
+      opciones(fAmbito,Object.keys(ambitos).sort(function(a,b){return a.localeCompare(b,'es');}),'Todos los ámbitos');
+      opciones(fMedio,Object.keys(noms).sort(function(a,b){return a.localeCompare(b,'es');}),'Todos los medios');
+      fClases={}; fLineas={};
+      chips(document.getElementById('c-clases'), clases, hayC, fClases);
+      chips(document.getElementById('c-lineas'), grupos, hayG, fLineas);
+      var fu=j.fuera||{}, partes=Object.keys(fu).filter(function(k){return fu[k];}).map(function(k){return fu[k]+' por '+(NOMBRE_FUERA[k]||k);});
+      var pf=document.getElementById('cam-fuera');
+      pf.textContent=partes.length?'Ese día no se enseñan '+partes.join(', ')+'.':''; pf.hidden=!partes.length;
+      pinta();
+    }, function(){ estado.textContent='No se pudieron cargar los cambios de ese día.'; });
+  }
+  [fTipo,fAmbito,fMedio].forEach(function(s){s.addEventListener('change',pinta);});
+  fTexto.addEventListener('input',function(){clearTimeout(espera); espera=setTimeout(pinta,200);});
+  estado.textContent='Cargando…';
+  Promise.all([pide('cambios/dias.json'), pide('cambios/medios.json')]).then(function(r){
+    dias=(r[0]&&r[0].dias)||[]; grupos=r[1].grupos||[]; medios=r[1].medios||{};
+    var q=''; try{ q=new URLSearchParams(location.search).get('d')||''; }catch(e){}
+    if(!dias.length){ estado.textContent='Todavía no hay cambios de titular guardados.'; return; }
+    carga(/^\d{4}-\d{2}-\d{2}$/.test(q)?q:dias[0][0]);
+  }, function(){ estado.textContent='No se pudo cargar la lista de días.'; });
+})();
+</script>
+
+</main>
+<footer>
+  <p>Hemeroteca: los titulares que cambiaron, día a día · Proyecto personal e independiente: sin afiliación, sin publicidad,
+  con <a href="../metodologia.html">metodología pública</a>.</p>
+  <p class="nota">Los titulares enlazan a su medio; los textos pertenecen a sus autores.
+  Las etiquetas, el contraste y las anclas son análisis propio.</p>
+</footer>
+<script>(function(){var n=document.querySelector('header nav'),a=n&&n.querySelector('a.on');
+if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;})();</script>
+<script src="../guia.js" defer></script>
+</body>
+</html>

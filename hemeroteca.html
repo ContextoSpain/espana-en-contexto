@@ -27,67 +27,283 @@
   </div>
 </header>
 <main>
-<h1>Hemeroteca <span class="suave">(23.638 piezas desde junio de 2026)</span></h1>
-<p class="entrada">El archivo completo de la señal capturada, contra la pérdida de perspectiva: aquí las piezas no caducan a la semana. Navegable por meses y con buscador de titulares. La captura es <em>hacia delante</em> (el archivo crece desde que el sistema está en marcha); el trasfondo anterior lo cubren las <a href="anclas.html">anclas</a> y las series históricas de cobertura.</p>
-<div class="buscador"><label for="buscador">Buscar en titulares de los últimos 90 días</label> <input id="buscador" type="search" placeholder="amnistía, vivienda, OTAN…"> <span id="n-res" class="nota"></span></div>
+<h1>Hemeroteca <span class="suave">(23.765 piezas desde junio de 2026)</span></h1>
+<p class="entrada">El archivo completo de la señal capturada, contra la pérdida de perspectiva: aquí las piezas no caducan a la semana. Navegable por meses y por días, y con un buscador de titulares que recorre todo el archivo. La captura es <em>hacia delante</em> (el archivo crece desde que el sistema está en marcha); el trasfondo anterior lo cubren las <a href="anclas.html">anclas</a> y las series históricas de cobertura.</p>
+<div class="buscador busca-hem" id="buscador-hem" hidden><label for="buscador" class="bh-rot">Buscar en los titulares de toda la hemeroteca</label><input id="buscador" type="search" placeholder="amnistía, vivienda, OTAN…" autocomplete="off"><p class="nota bh-ayuda">Con varias palabras salen los titulares que las llevan todas; vale un trozo («migra» encuentra «migración»). Se busca en tu navegador.</p><p class="bh-opcion" id="tit-opcion" hidden><label for="tit-si"><input type="checkbox" id="tit-si"> Buscar también en los titulares de todos los medios, en</label> <select id="tit-rango" aria-label="Hasta cuándo buscar en los titulares de todos los medios"><option value="7">los últimos 7 días</option><option value="30">los últimos 30 días</option><option value="92">los últimos 3 meses</option></select><span id="tit-peso" class="nota"></span></p><p class="nota bh-res" role="status"><span id="n-res"></span> <span id="n-res-tit"></span></p></div>
 <div id="resultados"></div>
+<section id="tit-bloque" hidden><h2>En los titulares de todos los medios</h2><p class="nota">Son los titulares que cada medio llevó a su lista de novedades; lo que no pasó por ella no está. No sirven para comparar cuánto publica un bloque y cuánto otro: no todos los medios se pueden leer. <a href="metodologia.html#met-titulares">El detalle, en la metodología</a>.</p><p id="tit-estado" class="nota" role="status"></p><button type="button" class="mas-res" id="tit-para" hidden>Parar la búsqueda</button><div id="tit-res"></div><button type="button" class="mas-res" id="tit-mas" hidden></button></section>
+<section><h2>Todos los medios, día a día</h2><p class="nota">Además de las piezas analizadas, se guardan los titulares de todos los medios que se siguen (80 días disponibles). <a href="hemeroteca/titulares.html?d=2026-12-31">Ver cómo titularon el 31 dic 2026 →</a> Cada página de día enlaza a la suya.</p></section>
+<section><h2>Titulares que cambiaron</h2><p class="nota">Cuando un medio cambia el titular de una noticia entre dos lecturas, se guarda el de antes y el de después. <a href="hemeroteca/cambios.html?d=2026-12-31">Ver los del 31 dic 2026 →</a> Se enseñan sin valorar por qué cambiaron.</p></section>
 <section><h2>Archivo por meses</h2><ul class="mes-lista">
-<li><a href="hemeroteca/2026-12.html">Diciembre de 2026</a> <span class="suave">— 3.419 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 279; Izquierda 275; Centro-izquierda 290; Centro 268; Centro (investig.) 227; Centro-derecha 568; Derecha 290; Económico / liberal 70; Agencia (factual) 264; Público 202; Mirada exterior 243; Mirada exterior (alemana) 279; Verificación 164" style="width:81.9%"><span style="width:8.16%;background:#1b2f45" title="Izquierda / progresista · 279"></span><span style="width:8.04%;background:#243d58" title="Izquierda · 275"></span><span style="width:8.48%;background:#2f4c6b" title="Centro-izquierda · 290"></span><span style="width:7.84%;background:#3b5b7e" title="Centro · 268"></span><span style="width:6.64%;background:#3b5b7e" title="Centro (investig.) · 227"></span><span style="width:16.61%;background:#4d6d90" title="Centro-derecha · 568"></span><span style="width:8.48%;background:#6381a2" title="Derecha · 290"></span><span style="width:2.05%;background:#7b96b3" title="Económico / liberal · 70"></span><span style="width:7.72%;background:#3a3a3a" title="Agencia (factual) · 264"></span><span style="width:5.91%;background:#5c5c5c" title="Público · 202"></span><span style="width:7.11%;background:#7d7d7d" title="Mirada exterior · 243"></span><span style="width:8.16%;background:#7d7d7d" title="Mirada exterior (alemana) · 279"></span><span style="width:4.80%;background:#9e9e9e" title="Verificación · 164"></span></div></li>
-<li><a href="hemeroteca/2026-11.html">Noviembre de 2026</a> <span class="suave">— 3.678 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 300; Izquierda 292; Centro-izquierda 273; Centro 289; Centro (investig.) 249; Centro-derecha 592; Derecha 300; Económico / liberal 40; Agencia (factual) 290; Público 204; Mirada exterior 333; Mirada exterior (alemana) 296; Verificación 220" style="width:88.1%"><span style="width:8.16%;background:#1b2f45" title="Izquierda / progresista · 300"></span><span style="width:7.94%;background:#243d58" title="Izquierda · 292"></span><span style="width:7.42%;background:#2f4c6b" title="Centro-izquierda · 273"></span><span style="width:7.86%;background:#3b5b7e" title="Centro · 289"></span><span style="width:6.77%;background:#3b5b7e" title="Centro (investig.) · 249"></span><span style="width:16.10%;background:#4d6d90" title="Centro-derecha · 592"></span><span style="width:8.16%;background:#6381a2" title="Derecha · 300"></span><span style="width:1.09%;background:#7b96b3" title="Económico / liberal · 40"></span><span style="width:7.88%;background:#3a3a3a" title="Agencia (factual) · 290"></span><span style="width:5.55%;background:#5c5c5c" title="Público · 204"></span><span style="width:9.05%;background:#7d7d7d" title="Mirada exterior · 333"></span><span style="width:8.05%;background:#7d7d7d" title="Mirada exterior (alemana) · 296"></span><span style="width:5.98%;background:#9e9e9e" title="Verificación · 220"></span></div></li>
-<li><a href="hemeroteca/2026-10.html">Octubre de 2026</a> <span class="suave">— 3.773 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 271; Izquierda 279; Centro-izquierda 281; Centro 284; Centro (investig.) 268; Centro-derecha 559; Derecha 289; Económico / liberal 278; Agencia (factual) 269; Público 199; Mirada exterior 324; Mirada exterior (alemana) 281; Verificación 191" style="width:90.4%"><span style="width:7.18%;background:#1b2f45" title="Izquierda / progresista · 271"></span><span style="width:7.39%;background:#243d58" title="Izquierda · 279"></span><span style="width:7.45%;background:#2f4c6b" title="Centro-izquierda · 281"></span><span style="width:7.53%;background:#3b5b7e" title="Centro · 284"></span><span style="width:7.10%;background:#3b5b7e" title="Centro (investig.) · 268"></span><span style="width:14.82%;background:#4d6d90" title="Centro-derecha · 559"></span><span style="width:7.66%;background:#6381a2" title="Derecha · 289"></span><span style="width:7.37%;background:#7b96b3" title="Económico / liberal · 278"></span><span style="width:7.13%;background:#3a3a3a" title="Agencia (factual) · 269"></span><span style="width:5.27%;background:#5c5c5c" title="Público · 199"></span><span style="width:8.59%;background:#7d7d7d" title="Mirada exterior · 324"></span><span style="width:7.45%;background:#7d7d7d" title="Mirada exterior (alemana) · 281"></span><span style="width:5.06%;background:#9e9e9e" title="Verificación · 191"></span></div></li>
-<li><a href="hemeroteca/2026-09.html">Septiembre de 2026</a> <span class="suave">— 3.347 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 249; Izquierda 242; Centro-izquierda 255; Centro 250; Centro (investig.) 253; Centro-derecha 510; Derecha 260; Económico / liberal 233; Agencia (factual) 235; Público 174; Mirada exterior 261; Mirada exterior (alemana) 260; Verificación 165" style="width:80.2%"><span style="width:7.44%;background:#1b2f45" title="Izquierda / progresista · 249"></span><span style="width:7.23%;background:#243d58" title="Izquierda · 242"></span><span style="width:7.62%;background:#2f4c6b" title="Centro-izquierda · 255"></span><span style="width:7.47%;background:#3b5b7e" title="Centro · 250"></span><span style="width:7.56%;background:#3b5b7e" title="Centro (investig.) · 253"></span><span style="width:15.24%;background:#4d6d90" title="Centro-derecha · 510"></span><span style="width:7.77%;background:#6381a2" title="Derecha · 260"></span><span style="width:6.96%;background:#7b96b3" title="Económico / liberal · 233"></span><span style="width:7.02%;background:#3a3a3a" title="Agencia (factual) · 235"></span><span style="width:5.20%;background:#5c5c5c" title="Público · 174"></span><span style="width:7.80%;background:#7d7d7d" title="Mirada exterior · 261"></span><span style="width:7.77%;background:#7d7d7d" title="Mirada exterior (alemana) · 260"></span><span style="width:4.93%;background:#9e9e9e" title="Verificación · 165"></span></div></li>
-<li><a href="hemeroteca/2026-08.html">Agosto de 2026</a> <span class="suave">— 3.645 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 276; Izquierda 244; Centro-izquierda 290; Centro 270; Centro (investig.) 259; Centro-derecha 572; Derecha 290; Económico / liberal 247; Agencia (factual) 235; Público 200; Mirada exterior 302; Mirada exterior (alemana) 274; Verificación 186" style="width:87.3%"><span style="width:7.57%;background:#1b2f45" title="Izquierda / progresista · 276"></span><span style="width:6.69%;background:#243d58" title="Izquierda · 244"></span><span style="width:7.96%;background:#2f4c6b" title="Centro-izquierda · 290"></span><span style="width:7.41%;background:#3b5b7e" title="Centro · 270"></span><span style="width:7.11%;background:#3b5b7e" title="Centro (investig.) · 259"></span><span style="width:15.69%;background:#4d6d90" title="Centro-derecha · 572"></span><span style="width:7.96%;background:#6381a2" title="Derecha · 290"></span><span style="width:6.78%;background:#7b96b3" title="Económico / liberal · 247"></span><span style="width:6.45%;background:#3a3a3a" title="Agencia (factual) · 235"></span><span style="width:5.49%;background:#5c5c5c" title="Público · 200"></span><span style="width:8.29%;background:#7d7d7d" title="Mirada exterior · 302"></span><span style="width:7.52%;background:#7d7d7d" title="Mirada exterior (alemana) · 274"></span><span style="width:5.10%;background:#9e9e9e" title="Verificación · 186"></span></div></li>
-<li><a href="hemeroteca/2026-07.html">Julio de 2026</a> <span class="suave">— 4.173 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 291; Izquierda 303; Centro-izquierda 324; Centro 272; Centro (investig.) 297; Centro-derecha 638; Derecha 358; Económico / liberal 294; Agencia (factual) 269; Público 224; Mirada exterior 378; Mirada exterior (alemana) 322; Verificación 203" style="width:100.0%"><span style="width:6.97%;background:#1b2f45" title="Izquierda / progresista · 291"></span><span style="width:7.26%;background:#243d58" title="Izquierda · 303"></span><span style="width:7.76%;background:#2f4c6b" title="Centro-izquierda · 324"></span><span style="width:6.52%;background:#3b5b7e" title="Centro · 272"></span><span style="width:7.12%;background:#3b5b7e" title="Centro (investig.) · 297"></span><span style="width:15.29%;background:#4d6d90" title="Centro-derecha · 638"></span><span style="width:8.58%;background:#6381a2" title="Derecha · 358"></span><span style="width:7.05%;background:#7b96b3" title="Económico / liberal · 294"></span><span style="width:6.45%;background:#3a3a3a" title="Agencia (factual) · 269"></span><span style="width:5.37%;background:#5c5c5c" title="Público · 224"></span><span style="width:9.06%;background:#7d7d7d" title="Mirada exterior · 378"></span><span style="width:7.72%;background:#7d7d7d" title="Mirada exterior (alemana) · 322"></span><span style="width:4.86%;background:#9e9e9e" title="Verificación · 203"></span></div></li>
-<li><a href="hemeroteca/2026-06.html">Junio de 2026</a> <span class="suave">— 1.603 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por orientación: Izquierda / progresista 131; Izquierda 133; Centro-izquierda 128; Centro 116; Centro (investig.) 108; Centro-derecha 240; Derecha 128; Económico / liberal 92; Agencia (factual) 118; Público 86; Mirada exterior 153; Mirada exterior (alemana) 105; Verificación 65" style="width:38.4%"><span style="width:8.17%;background:#1b2f45" title="Izquierda / progresista · 131"></span><span style="width:8.30%;background:#243d58" title="Izquierda · 133"></span><span style="width:7.99%;background:#2f4c6b" title="Centro-izquierda · 128"></span><span style="width:7.24%;background:#3b5b7e" title="Centro · 116"></span><span style="width:6.74%;background:#3b5b7e" title="Centro (investig.) · 108"></span><span style="width:14.97%;background:#4d6d90" title="Centro-derecha · 240"></span><span style="width:7.99%;background:#6381a2" title="Derecha · 128"></span><span style="width:5.74%;background:#7b96b3" title="Económico / liberal · 92"></span><span style="width:7.36%;background:#3a3a3a" title="Agencia (factual) · 118"></span><span style="width:5.36%;background:#5c5c5c" title="Público · 86"></span><span style="width:9.54%;background:#7d7d7d" title="Mirada exterior · 153"></span><span style="width:6.55%;background:#7d7d7d" title="Mirada exterior (alemana) · 105"></span><span style="width:4.05%;background:#9e9e9e" title="Verificación · 65"></span></div></li>
+<li><a href="hemeroteca/2026-12.html">Diciembre de 2026</a> <span class="suave">— 3.546 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 289; Centro-izquierda 585; Centro 278; Centro-derecha 824; Derecha 300; Sin clasificar 80; Agencia 274; Público 209; Exterior 533; Verificación 174" style="width:85.0%"><span style="width:8.15%;background:#1b2f45" title="Izquierda · 289"></span><span style="width:16.50%;background:#2f4c6b" title="Centro-izquierda · 585"></span><span style="width:7.84%;background:#3b5b7e" title="Centro · 278"></span><span style="width:23.24%;background:#4d6d90" title="Centro-derecha · 824"></span><span style="width:8.46%;background:#6381a2" title="Derecha · 300"></span><span style="width:2.26%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 80"></span><span style="width:7.73%;background:#3a3a3a" title="Agencia · 274"></span><span style="width:5.89%;background:#5c5c5c" title="Público · 209"></span><span style="width:15.03%;background:#7d7d7d" title="Exterior · 533"></span><span style="width:4.91%;background:#9e9e9e" title="Verificación · 174"></span></div></li>
+<li><a href="hemeroteca/2026-11.html">Noviembre de 2026</a> <span class="suave">— 3.678 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 300; Centro-izquierda 565; Centro 289; Centro-derecha 841; Derecha 300; Sin clasificar 40; Agencia 290; Público 204; Exterior 629; Verificación 220" style="width:88.1%"><span style="width:8.16%;background:#1b2f45" title="Izquierda · 300"></span><span style="width:15.36%;background:#2f4c6b" title="Centro-izquierda · 565"></span><span style="width:7.86%;background:#3b5b7e" title="Centro · 289"></span><span style="width:22.87%;background:#4d6d90" title="Centro-derecha · 841"></span><span style="width:8.16%;background:#6381a2" title="Derecha · 300"></span><span style="width:1.09%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 40"></span><span style="width:7.88%;background:#3a3a3a" title="Agencia · 290"></span><span style="width:5.55%;background:#5c5c5c" title="Público · 204"></span><span style="width:17.10%;background:#7d7d7d" title="Exterior · 629"></span><span style="width:5.98%;background:#9e9e9e" title="Verificación · 220"></span></div></li>
+<li><a href="hemeroteca/2026-10.html">Octubre de 2026</a> <span class="suave">— 3.773 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 271; Centro-izquierda 560; Centro 284; Centro-derecha 827; Derecha 289; Sin clasificar 278; Agencia 269; Público 199; Exterior 605; Verificación 191" style="width:90.4%"><span style="width:7.18%;background:#1b2f45" title="Izquierda · 271"></span><span style="width:14.84%;background:#2f4c6b" title="Centro-izquierda · 560"></span><span style="width:7.53%;background:#3b5b7e" title="Centro · 284"></span><span style="width:21.92%;background:#4d6d90" title="Centro-derecha · 827"></span><span style="width:7.66%;background:#6381a2" title="Derecha · 289"></span><span style="width:7.37%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 278"></span><span style="width:7.13%;background:#3a3a3a" title="Agencia · 269"></span><span style="width:5.27%;background:#5c5c5c" title="Público · 199"></span><span style="width:16.03%;background:#7d7d7d" title="Exterior · 605"></span><span style="width:5.06%;background:#9e9e9e" title="Verificación · 191"></span></div></li>
+<li><a href="hemeroteca/2026-09.html">Septiembre de 2026</a> <span class="suave">— 3.347 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 249; Centro-izquierda 497; Centro 250; Centro-derecha 763; Derecha 260; Sin clasificar 233; Agencia 235; Público 174; Exterior 521; Verificación 165" style="width:80.2%"><span style="width:7.44%;background:#1b2f45" title="Izquierda · 249"></span><span style="width:14.85%;background:#2f4c6b" title="Centro-izquierda · 497"></span><span style="width:7.47%;background:#3b5b7e" title="Centro · 250"></span><span style="width:22.80%;background:#4d6d90" title="Centro-derecha · 763"></span><span style="width:7.77%;background:#6381a2" title="Derecha · 260"></span><span style="width:6.96%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 233"></span><span style="width:7.02%;background:#3a3a3a" title="Agencia · 235"></span><span style="width:5.20%;background:#5c5c5c" title="Público · 174"></span><span style="width:15.57%;background:#7d7d7d" title="Exterior · 521"></span><span style="width:4.93%;background:#9e9e9e" title="Verificación · 165"></span></div></li>
+<li><a href="hemeroteca/2026-08.html">Agosto de 2026</a> <span class="suave">— 3.645 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 276; Centro-izquierda 534; Centro 270; Centro-derecha 831; Derecha 290; Sin clasificar 247; Agencia 235; Público 200; Exterior 576; Verificación 186" style="width:87.3%"><span style="width:7.57%;background:#1b2f45" title="Izquierda · 276"></span><span style="width:14.65%;background:#2f4c6b" title="Centro-izquierda · 534"></span><span style="width:7.41%;background:#3b5b7e" title="Centro · 270"></span><span style="width:22.80%;background:#4d6d90" title="Centro-derecha · 831"></span><span style="width:7.96%;background:#6381a2" title="Derecha · 290"></span><span style="width:6.78%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 247"></span><span style="width:6.45%;background:#3a3a3a" title="Agencia · 235"></span><span style="width:5.49%;background:#5c5c5c" title="Público · 200"></span><span style="width:15.80%;background:#7d7d7d" title="Exterior · 576"></span><span style="width:5.10%;background:#9e9e9e" title="Verificación · 186"></span></div></li>
+<li><a href="hemeroteca/2026-07.html">Julio de 2026</a> <span class="suave">— 4.173 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 291; Centro-izquierda 627; Centro 272; Centro-derecha 935; Derecha 358; Sin clasificar 294; Agencia 269; Público 224; Exterior 700; Verificación 203" style="width:100.0%"><span style="width:6.97%;background:#1b2f45" title="Izquierda · 291"></span><span style="width:15.03%;background:#2f4c6b" title="Centro-izquierda · 627"></span><span style="width:6.52%;background:#3b5b7e" title="Centro · 272"></span><span style="width:22.41%;background:#4d6d90" title="Centro-derecha · 935"></span><span style="width:8.58%;background:#6381a2" title="Derecha · 358"></span><span style="width:7.05%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 294"></span><span style="width:6.45%;background:#3a3a3a" title="Agencia · 269"></span><span style="width:5.37%;background:#5c5c5c" title="Público · 224"></span><span style="width:16.77%;background:#7d7d7d" title="Exterior · 700"></span><span style="width:4.86%;background:#9e9e9e" title="Verificación · 203"></span></div></li>
+<li><a href="hemeroteca/2026-06.html">Junio de 2026</a> <span class="suave">— 1.603 piezas</span><div class="tira tira-vol" role="img" aria-label="Reparto por línea del medio: Izquierda 131; Centro-izquierda 261; Centro 116; Centro-derecha 348; Derecha 128; Sin clasificar 92; Agencia 118; Público 86; Exterior 258; Verificación 65" style="width:38.4%"><span style="width:8.17%;background:#1b2f45" title="Izquierda · 131"></span><span style="width:16.28%;background:#2f4c6b" title="Centro-izquierda · 261"></span><span style="width:7.24%;background:#3b5b7e" title="Centro · 116"></span><span style="width:21.71%;background:#4d6d90" title="Centro-derecha · 348"></span><span style="width:7.99%;background:#6381a2" title="Derecha · 128"></span><span style="width:5.74%;background:repeating-linear-gradient(45deg,#8ea3b9 0 3px,#dfe6ee 3px 6px)" title="Sin clasificar · 92"></span><span style="width:7.36%;background:#3a3a3a" title="Agencia · 118"></span><span style="width:5.36%;background:#5c5c5c" title="Público · 86"></span><span style="width:16.09%;background:#7d7d7d" title="Exterior · 258"></span><span style="width:4.05%;background:#9e9e9e" title="Verificación · 65"></span></div></li>
 </ul></section>
-<p class="nota">La tira de cada mes es el reparto por orientación, y su anchura, el volumen relativo del mes: tonos de granate para el espectro (del más oscuro, izquierda, al más claro, derecha); grises para agencia, público, mirada exterior y verificación. Hace visible el equilibrio de la cobertura, no lo valora.</p>
-<p class="nota">Cada pieza muestra su fecha de <em>publicación</em> (si el medio no la da, la de captura). El buscador cubre los últimos 90 días para mantenerlo ligero; el archivo mensual, todo.</p>
+<p class="nota">La tira de cada mes es el reparto por la línea de los medios, y su anchura, el volumen relativo del mes: tonos de azul para el eje (del más oscuro, izquierda, al más claro, derecha); rayado para los medios sin clasificar, y grises para agencia, público, exterior y verificación. Hace visible el equilibrio de la cobertura, no lo valora.</p>
+<p class="nota">¿Buscas si algo que circula es cierto? En <a href="contrasta.html">Contrasta</a> está lo último que han comprobado los verificadores.</p>
+<p class="nota">Cada pieza muestra su fecha de <em>publicación</em> (si el medio no la da, la de captura). El buscador cubre todo el archivo: lo va leyendo mes a mes, del más reciente al más antiguo, y dice hasta dónde ha llegado.</p>
 
 <script>
 (function(){
-  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  'use strict';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  var cajon = document.getElementById('buscador-hem');
   var caja = document.getElementById('buscador');
   var nres = document.getElementById('n-res');
   var zona = document.getElementById('resultados');
-  if(!caja) return;
-  var datos = null, cargando = false;
-  function pinta(lista, q){
-    zona.textContent = '';
-    var tope = Math.min(lista.length, 200);
-    for (var i = 0; i < tope; i++){
-      var p = lista[i];
-      var art = document.createElement('article'); art.className = 'pieza';
-      var h = document.createElement('h3');
-      var a = document.createElement('a');
-      if (/^https?:/i.test(p.u)) { a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; }
-      a.textContent = p.t; h.appendChild(a); art.appendChild(h);
-      var m = document.createElement('p'); m.className = 'meta';
-      m.textContent = p.f + ' (' + p.o + ') · ' + p.d + ' · ' + (p.m || []).join(' · ');
-      art.appendChild(m); zona.appendChild(art);
+  if(!cajon || !caja || !window.fetch || !window.Promise) return;
+  cajon.hidden = false;
+  var MESES = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function nombreMes(m){ return MESES[+m.slice(5,7)] + ' de ' + m.slice(0,4); }
+  var lista = null;        // [[mes, piezas, huella], …], del más reciente al más antiguo
+  var cargados = {};       // mes -> filas ya preparadas para buscar
+  var turno = 0, TANDA = 200, espera = null;
+  // Enganche para la búsqueda en los titulares de todos los medios (_JS_BUSCADOR_TIT), si la página la lleva.
+  var hem = window.__hem = {cargados: cargados, alEmpezar: null, alTerminar: null, extra: ''};
+  try {   // lo que la dirección traiga de la opción de todos los medios se conserva tal cual hasta que esa parte lo lea
+    var p0 = new URLSearchParams(location.search);
+    if (p0.get('tm') === '1') hem.extra = '&tm=1' + (/^(30|92)$/.test(p0.get('r') || '') ? '&r=' + p0.get('r') : '');
+  } catch(e){}
+  // La dirección lleva la búsqueda (y, si la página la tiene, la opción de todos los medios): un enlace compartido la repite.
+  hem.direccion = function(){
+    var texto = caja.value.trim();
+    try { history.replaceState(null, '', texto ? '?q=' + encodeURIComponent(texto) + (hem.extra || '') : location.pathname); } catch(e){}
+  };
+  var mas = document.createElement('button');
+  mas.type = 'button'; mas.className = 'mas-res'; mas.hidden = true;
+  zona.parentNode.insertBefore(mas, zona.nextSibling);
+
+  function pide(url){
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function traeLista(){
+    if (lista) return Promise.resolve(lista);
+    return pide('hemeroteca/indice/meses.json').then(function(j){ lista = (j && j.meses) || []; return lista; });
+  }
+  function prepara(mes, j){
+    var medios = j.medios || [], orient = j.orient || [], dims = j.dims || [];
+    return (j.filas || []).map(function(f){
+      var m = (f[5] || []).map(function(i){ return dims[i] || ''; });
+      var medio = medios[f[2]] || '', ori = orient[f[3]] || '';
+      return {t: f[0], u: f[1], f: medio, o: ori, d: mes + '-' + (f[4] < 10 ? '0' : '') + f[4], m: m,
+              b: norm([f[0], medio, ori].concat(m).join(' '))};
+    });
+  }
+  function traeMes(e){
+    if (cargados[e[0]]) return Promise.resolve(cargados[e[0]]);
+    return pide('hemeroteca/indice/' + e[0] + '.json?h=' + encodeURIComponent(e[2] || ''))
+      .then(function(j){ return (cargados[e[0]] = prepara(e[0], j)); });
+  }
+  function tarjeta(p){
+    var art = document.createElement('article'); art.className = 'pieza';
+    var h = document.createElement('h3');
+    var a = document.createElement('a');
+    if (/^https?:/i.test(p.u)) { a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; }
+    a.textContent = p.t; h.appendChild(a); art.appendChild(h);
+    var m = document.createElement('p'); m.className = 'meta';
+    var s = document.createElement('strong'); s.textContent = p.f; m.appendChild(s);
+    m.appendChild(document.createTextNode(' · '));
+    var o = document.createElement('span'); o.className = 'orient'; o.textContent = p.o; m.appendChild(o);
+    m.appendChild(document.createTextNode(' · '));
+    var d = document.createElement('a'); d.href = 'hemeroteca/' + p.d + '.html';
+    d.textContent = p.d.slice(8,10) + '-' + p.d.slice(5,7) + '-' + p.d.slice(0,4);
+    d.title = 'Ver todo lo guardado ese día'; m.appendChild(d);
+    p.m.forEach(function(x){ var c = document.createElement('span'); c.className = 'chip chip-dim'; c.textContent = x; m.appendChild(c); });
+    art.appendChild(m);
+    return art;
+  }
+  function busca(){
+    var yo = ++turno;
+    var texto = caja.value.trim();
+    var palabras = norm(texto).split(/\s+/).filter(Boolean);
+    zona.textContent = ''; mas.hidden = true;
+    if (hem.alEmpezar) hem.alEmpezar();
+    hem.direccion();
+    if (!palabras.length){ nres.textContent = ''; return; }
+    var enc = [], pintadas = 0, tope = TANDA, hechos = [], fallidos = [], total = 0;
+    function pinta(){
+      var hasta = Math.min(enc.length, tope);
+      for (; pintadas < hasta; pintadas++) zona.appendChild(tarjeta(enc[pintadas]));
+      mas.hidden = enc.length <= pintadas;
+      if (!mas.hidden) mas.textContent = 'Ver más (' + pintadas + ' de ' + enc.length + ')';
     }
-    nres.textContent = q ? (lista.length + ' coincidencias en los últimos 90 días' +
-      (lista.length > tope ? ' (mostrando ' + tope + ')' : '')) : '';
+    mas.onclick = function(){ tope += TANDA; pinta(); };
+    function estado(fin){
+      var n = enc.length + (enc.length === 1 ? ' coincidencia' : ' coincidencias');
+      var t;
+      if (fin) {
+        var a = hechos[hechos.length - 1], b = hechos[0];
+        t = n + ' en las piezas de la hemeroteca' + (hechos.length ? ' (' + (a === b ? nombreMes(a) :
+            (a.slice(0,4) === b.slice(0,4) ? MESES[+a.slice(5,7)] : nombreMes(a)) + ' a ' + nombreMes(b)) + ')' : '') + '.';
+      } else {
+        t = 'Buscando en las piezas… ' + n + ' hasta ahora. ' +
+            (hechos.length ? 'Ya se ha buscado en: ' + hechos.map(nombreMes).join(', ') + '. ' : '') +
+            'Faltan ' + (total - hechos.length - fallidos.length) + ' de ' + total + ' meses.';
+      }
+      if (fallidos.length) t += ' No se pudo cargar: ' + fallidos.map(nombreMes).join(', ') + '.';
+      nres.textContent = t;
+    }
+    nres.textContent = 'Buscando…';
+    traeLista().then(function(l){
+      if (yo !== turno) return;
+      total = l.length;
+      var i = 0;
+      function sig(){
+        if (yo !== turno) return;
+        if (i >= l.length){ estado(true); if (hem.alTerminar) hem.alTerminar(palabras); return; }
+        var e = l[i++];
+        traeMes(e).then(function(filas){
+          if (yo !== turno) return;
+          for (var k = 0; k < filas.length; k++){
+            var b = filas[k].b, ok = true;
+            for (var w = 0; w < palabras.length; w++){ if (b.indexOf(palabras[w]) === -1){ ok = false; break; } }
+            if (ok) enc.push(filas[k]);
+          }
+          hechos.push(e[0]); pinta(); estado(false); sig();
+        }, function(){
+          if (yo !== turno) return;
+          fallidos.push(e[0]); estado(false); sig();
+        });
+      }
+      estado(false); sig();
+    }, function(){
+      if (yo === turno) nres.textContent = 'No se pudo cargar el índice; usa el archivo por meses de abajo.';
+    });
   }
-  function filtra(){
-    var q = norm(caja.value.trim());
-    if (!q){ pinta([], ''); return; }
-    var res = datos.filter(function(p){ return norm(p.b).indexOf(q) !== -1; });
-    pinta(res, q);
+  caja.addEventListener('input', function(){ clearTimeout(espera); espera = setTimeout(busca, 250); });
+  var q = '';
+  try { q = new URLSearchParams(location.search).get('q') || ''; } catch(e){}
+  if (q){ caja.value = q; busca(); }
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  var si=document.getElementById('tit-si'), rango=document.getElementById('tit-rango'), cajon=document.getElementById('tit-opcion'),
+      zona=document.getElementById('tit-bloque'), estado=document.getElementById('tit-estado'), para=document.getElementById('tit-para'),
+      res=document.getElementById('tit-res'), mas=document.getElementById('tit-mas'), resumen=document.getElementById('n-res-tit');
+  if(!si || !zona || !window.fetch || !window.Promise || !window.__hem) return;
+  cajon.hidden=false;
+  var MESES=['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function corta(d){return (+d.slice(8))+' '+MESES[+d.slice(5,7)]+' '+d.slice(0,4);}
+  function cortaSin(d){return (+d.slice(8))+' '+MESES[+d.slice(5,7)];}
+  function pide(url){return fetch(url).then(function(r){if(!r.ok) throw new Error(r.status); return r.json();});}
+  var dias=null, medios=null, grupos=[], cache={}, turno=0, ultimas=null, TANDA=200, BYTES=245, GUARDA=31;
+  function base(){
+    if(dias) return Promise.resolve();
+    return Promise.all([pide('hemeroteca/titulares/dias.json'), pide('hemeroteca/titulares/medios.json')]).then(function(r){
+      dias=(r[0]&&r[0].dias)||[]; grupos=r[1].grupos||[]; medios=r[1].medios||{}; });
   }
-  caja.addEventListener('input', function(){
-    if (datos){ filtra(); return; }
-    if (cargando) return;
-    cargando = true; nres.textContent = 'Cargando índice…';
-    fetch('hemeroteca/indice.json').then(function(r){ return r.json(); })
-      .then(function(j){ datos = j; filtra(); })
-      .catch(function(){ nres.textContent = 'No se pudo cargar el índice; usa el archivo mensual de abajo.'; });
-  });
+  function traeDia(e, guardar){
+    if(cache[e[0]]) return Promise.resolve(cache[e[0]]);
+    return pide('hemeroteca/titulares/'+e[0]+'.json?h='+encodeURIComponent(e[2]||'')).then(function(j){
+      var ms=j.medios||[];
+      var filas=(j.filas||[]).map(function(f){
+        var nombre=ms[f[2]]||'', dm=medios[nombre]||[grupos.indexOf('Sin clasificar'),'',''];
+        var g=grupos[dm[0]]||'';
+        return {t:f[0],u:f[1],f:nombre,h:f[3],r:f[4],d:e[0],g:g,tipo:dm[1],ambito:dm[2],b:norm([f[0],nombre,g,dm[1],dm[2]].join(' '))};
+      });
+      if(guardar) cache[e[0]]=filas;
+      return filas;
+    });
+  }
+  function tarjeta(p){
+    var a=el('article','pieza'), h3=el('h3'), e=el('a',null,p.t);
+    if(/^https?:/i.test(p.u)){e.href=p.u; e.target='_blank'; e.rel='noopener';}
+    h3.appendChild(e); a.appendChild(h3);
+    var m=el('p','meta'); m.appendChild(el('strong',null,p.f)); m.appendChild(document.createTextNode(' · '));
+    m.appendChild(el('span','orient',p.g));
+    var ta=[p.tipo, p.ambito!=='estatal'&&p.ambito!=='exterior'?p.ambito:''].filter(function(x){return x && norm(x)!==norm(p.g);}).join(', ');
+    m.appendChild(document.createTextNode((ta?' · '+ta:'')+' · '));
+    var d=el('a',null,p.d.slice(8,10)+'-'+p.d.slice(5,7)+'-'+p.d.slice(0,4)); d.href='hemeroteca/titulares.html?d='+p.d;
+    d.title='Ver cómo titularon todos los medios ese día'; m.appendChild(d);
+    if(p.r) m.appendChild(el('span','chip','recuperado'));
+    a.appendChild(m); return a;
+  }
+  function oculta(){ turno++; zona.hidden=true; res.textContent=''; mas.hidden=true; para.hidden=true; estado.textContent=''; resumen.textContent=''; }
+  function lanza(palabras){
+    var yo=++turno, parado=false;
+    zona.hidden=false; res.textContent=''; mas.hidden=true; para.hidden=false; estado.textContent='Buscando en los titulares de todos los medios…';
+    var enc=[], pintadas=0, tope=TANDA, hechos=0, fallidos=0, lista=[], ya={};
+    var cargados=window.__hem.cargados||{};
+    Object.keys(cargados).forEach(function(m){ cargados[m].forEach(function(p){ ya[p.u]=1; }); });
+    function pinta(){
+      var hasta=Math.min(enc.length,tope);
+      for(;pintadas<hasta;pintadas++) res.appendChild(tarjeta(enc[pintadas]));
+      mas.hidden=enc.length<=pintadas; if(!mas.hidden) mas.textContent='Ver más ('+pintadas+' de '+enc.length+')';
+    }
+    mas.onclick=function(){tope+=TANDA; pinta();};
+    para.onclick=function(){parado=true;};
+    function dice(fin){
+      var n=enc.length+(enc.length===1?' coincidencia':' coincidencias');
+      var hasta=hechos?lista[hechos+fallidos-1][0]:'';
+      var t;
+      if(fin) t=n+' en los titulares de todos los medios'+(hechos?', del '+corta(hasta)+' al '+corta(lista[0][0])+' ('+hechos+(hechos===1?' día':' días')+')':'')+
+               (parado&&hechos+fallidos<lista.length?'. Búsqueda parada: quedaban '+(lista.length-hechos-fallidos)+' días':'')+'.';
+      else t='Buscando… '+n+' hasta ahora. Día '+(hechos+fallidos)+' de '+lista.length+(hasta?' (ya se ha buscado hasta el '+corta(hasta)+')':'')+'.';
+      if(fallidos) t+=' No se pudieron cargar '+fallidos+(fallidos===1?' día.':' días.');
+      estado.textContent=t; if(fin) para.hidden=true;
+      // Arriba, junto al recuento de las piezas, el de los titulares: los dos a la vista en la misma línea.
+      resumen.textContent=fin?('Y '+enc.length+' en los titulares de todos los medios'+(hechos?' ('+cortaSin(hasta)+' a '+corta(lista[0][0])+')':'')+'.')
+                             :'Buscando en los titulares de todos los medios…';
+    }
+    base().then(function(){
+      if(yo!==turno) return;
+      if(!dias.length){ estado.textContent='Todavía no hay titulares de todos los medios.'; para.hidden=true; return; }
+      var n=+rango.value, ultimo=new Date(dias[0][0]+'T12:00:00');
+      lista=dias.filter(function(e){ return !n || (ultimo-new Date(e[0]+'T12:00:00'))/864e5 < n; });
+      var guardar=lista.length<=GUARDA, i=0;
+      function sig(){
+        if(yo!==turno) return;
+        if(parado || i>=lista.length){ dice(true); return; }
+        var e=lista[i++];
+        traeDia(e,guardar).then(function(filas){
+          if(yo!==turno) return;
+          for(var k=0;k<filas.length;k++){
+            var p=filas[k], ok=!ya[p.u];
+            for(var w=0;ok&&w<palabras.length;w++){ if(p.b.indexOf(palabras[w])===-1) ok=false; }
+            if(ok) enc.push(p);
+          }
+          hechos++; pinta(); dice(false); sig();
+        }, function(){ if(yo!==turno) return; fallidos++; dice(false); sig(); });
+      }
+      dice(false); sig();
+    }, function(){ if(yo===turno){ estado.textContent='No se pudo cargar la lista de días de los titulares.'; para.hidden=true; } });
+  }
+  function peso(){
+    if(!dias) return;
+    var n=+rango.value, ultimo=new Date(dias[0][0]+'T12:00:00'), tit=0;
+    dias.forEach(function(e){ if(!n || (ultimo-new Date(e[0]+'T12:00:00'))/864e5 < n) tit+=e[1]; });
+    var mb=tit*BYTES/1e6;
+    document.getElementById('tit-peso').textContent='Son '+tit.toLocaleString('es-ES')+' titulares: unos '+(mb<10?mb.toFixed(1).replace('.',','):Math.round(mb))+' MB de descarga (menos si tu conexión comprime).';
+  }
+  window.__hem.alEmpezar=function(){ ultimas=null; oculta(); };
+  window.__hem.alTerminar=function(palabras){ ultimas=palabras; if(si.checked) lanza(palabras); };
+  function cambia(){
+    // El estado de la casilla y el plazo viajan en la dirección (&tm=1&r=30): un enlace compartido abre la misma búsqueda.
+    window.__hem.extra = si.checked ? '&tm=1' + (rango.value !== '7' ? '&r=' + rango.value : '') : '';
+    window.__hem.direccion();
+    if(si.checked){ base().then(peso, function(){}); if(ultimas) lanza(ultimas); }
+    else { oculta(); document.getElementById('tit-peso').textContent=''; }
+  }
+  si.addEventListener('change',cambia); rango.addEventListener('change',cambia);
+  // Sin marcar por defecto (no se bajan megas sin pedirlo); solo se marca sola si la dirección lo trae.
+  var traido = /&tm=1(?:&r=(30|92))?/.exec(window.__hem.extra || '');
+  if (traido) { if (traido[1]) rango.value = traido[1]; si.checked = true; cambia(); }
 })();
 </script>
 
 </main>
 <footer>
-  <p>Generado el 2026-12-30 06:34 · Proyecto personal e independiente: sin afiliación, sin publicidad,
+  <p>Generado el 2026-12-31 06:34 · Proyecto personal e independiente: sin afiliación, sin publicidad,
   con <a href="metodologia.html">metodología pública</a>.</p>
   <p class="nota">Los titulares enlazan a su medio; los textos pertenecen a sus autores.
   Las etiquetas, el contraste y las anclas son análisis propio.</p>
